@@ -29,20 +29,24 @@ class Ruler {
         return false
     }   
 
-    isBoundedByIn(x, y, direction) {
+    isBoundedByIn(x, y, direction, depth = 0) {
         const newX = x + direction[0];
         const newY = y + direction[1];
+        console.log(newX, newY, this.board[newX][newY], depth);
         try {
             // not bounded
             if (this.board[newX][newY] === null) {
                 return false;
             }
             // not bounded yet
-            if (this.board[newX][newY] === this.OPPONENT_PLAYER) {
-                return this.isBoundedByIn(newX, newY, direction);
+            if (depth > 0) {
+                if (this.board[newX][newY] === this.CURRENT_PLAYER) return true
             }
-            // is bounded
-            return true;
+            
+            if (this.board[newX][newY] === this.OPPONENT_PLAYER) {
+                return this.isBoundedByIn(newX, newY, direction, ++depth);
+            }
+
         } catch (error) {
             // out of bounds
             return false;
