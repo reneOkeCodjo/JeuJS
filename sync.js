@@ -18,8 +18,10 @@ document.addEventListener("click", (event) => {
   const col = Math.floor(y / gameStatus.gridConfig.cellWidth);
   
   cellPositionDebug(row, col);
-  if (ruler.canplay(col, row)) {
-    game.BLACK_POS.push([col, row]);
-    game.draw();
+
+  const xrow = col;
+  const ycol = row;
+
+  if (ruler.canplay(xrow, ycol)) {
   }
 });
