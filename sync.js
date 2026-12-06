@@ -1,10 +1,6 @@
 import { gameStatus } from "./game-status.js";
+import { els } from "./helpers.js";
 import { ruler } from "./ruler.js";
-
-document.addEventListener("mousemove", (event) => {
-  const x = event.clientX;
-  const y = event.clientY;
-});
 
 function screenToCell(x, y) {
   const { offsetX, offsetY, cellWidth, cellHeight, numRows, numCols } = gameStatus.gridConfig;
@@ -16,9 +12,10 @@ function screenToCell(x, y) {
   return { row, col };
 }
 
-document.addEventListener("click", (event) => {
-  const x = event.clientX;
-  const y = event.clientY;
+els("game-panel").addEventListener("click", (event) => {
+  const rect = gameStatus.canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
 
   const cell = screenToCell(x, y);
   if (!cell) return;

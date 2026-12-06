@@ -4,11 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Other Personal Website</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      #ui {
+        flex: 0 0 auto;
+      }
+      #game-panel {
+        flex: 1;
+        min-height: 0;
+      }
+      #game-panel canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
   </head>
   <body>
+    <div id="ui">
+      <button id="reset-button">Reset</button>
+    </div>
+    <div id="game-panel"></div>
     <script type="module" src="init-canvas.js"></script>
     <script type="module" src="resize.js"></script>
-    <script type="module" src="debug.js"></script>
     <script type="module" src="init-grid.js"></script>
     <script type="module" src="game-engine.js"></script>
     <script type="module" src="sync.js"></script>

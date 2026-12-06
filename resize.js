@@ -1,10 +1,12 @@
-import { gameStatus, updateCanvasConfig } from "./game-status.js";
+import { updateCanvasConfig } from "./game-status.js";
+import { els } from "./helpers.js";
 import { game } from "./game.js";
 
+const gamePanel = els("game-panel");
+
 window.addEventListener("resize", () => {
-  const newWidth = window.innerWidth;
-  const newHeight = window.innerHeight;
-  
+  const newWidth = gamePanel.clientWidth;
+  const newHeight = gamePanel.clientHeight;
   updateCanvasConfig(newWidth, newHeight);
   game.grid.computeCellSize();
 });

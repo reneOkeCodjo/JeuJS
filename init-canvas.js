@@ -1,7 +1,8 @@
 import { initCanvas, updateCanvasConfig } from "./game-status.js";
-import { createElement } from "./helpers.js";
+import { createElement, els } from "./helpers.js";
 
 const body = document.body;
+const gamePanel = els("game-panel");
 
 // Remove padding from body
 body.style.padding = "0";
@@ -17,14 +18,14 @@ const canvas = createElement("canvas", {
 initCanvas(canvas);
 
 // Get window width and height
-const width = window.innerWidth;
-const height = window.innerHeight;
+const width = gamePanel.clientWidth;
+const height = gamePanel.clientHeight;
 
 // Set canvas width and height
 updateCanvasConfig(width, height);
 
 
 // Append canvas to body
-body.appendChild(canvas);
+gamePanel.appendChild(canvas);
 
 export { canvas };
