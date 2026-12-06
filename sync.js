@@ -1,5 +1,6 @@
 import { gameStatus } from "./game-status.js";
 import { mousePositionDebug, cellPositionDebug } from "./debug.js";
+import { BOARD_STATE, game } from "./game.js";
 
 document.addEventListener("mousemove", (event) => {
   const x = event.clientX;
@@ -21,8 +22,12 @@ document.addEventListener("click", (event) => {
 
   // only catch click on the grid
   if (row >= 0 && row < gameStatus.gridConfig.numRows && col >= 0 && col < gameStatus.gridConfig.numCols){
-    currentPosition.row = row;
-    currentPosition.col = col;
+    currentPosition.row = col;
+    currentPosition.col = row;
     cellPositionDebug(currentPosition.row, currentPosition.col);
+
+    /**
+     * Draw piece on the grid */ 
+    game.drawPiece(currentPosition.row, currentPosition.col, BOARD_STATE.BLACK);
   }
 });

@@ -7,4 +7,12 @@ const drawLine = (ctx, x1, y1, x2, y2) => {
   ctx.closePath();
 };
 
-export { drawLine };
+const drawCircle = (ctx, x, y, radius, color) => {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x + radius, y + radius, radius, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.closePath();
+};
+
+export { drawLine, drawCircle };

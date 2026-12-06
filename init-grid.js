@@ -5,30 +5,42 @@ const ctx = gameStatus.context;
 
 class Grid {
   constructor() {
-    const NUM_ROWS = gameStatus.gridConfig.numRows;
-    const NUM_COLS = gameStatus.gridConfig.numCols;
-    this.grid = Array.from({ length: NUM_ROWS }, () =>
-      Array.from({ length: NUM_COLS }, () => null),
-    );
-
     this.computeCellSize();
   }
   computeCellSize() {
-    gameStatus.gridConfig.cellWidth = gameStatus.canvasConfig.width / gameStatus.gridConfig.numCols;
-    gameStatus.gridConfig.cellHeight = gameStatus.canvasConfig.height / gameStatus.gridConfig.numRows;
+    const CELL_WIDTH =
+      gameStatus.canvasConfig.width / gameStatus.gridConfig.numCols;
+    const CELL_HEIGHT =
+      gameStatus.canvasConfig.height / gameStatus.gridConfig.numRows;
+    const CELL_SIZE = Math.min(CELL_WIDTH, CELL_HEIGHT);
+
+    gameStatus.gridConfig.cellWidth = CELL_SIZE;
+    gameStatus.gridConfig.cellHeight = CELL_SIZE;
   }
   draw() {
+    const gridHeight = gameStatus.gridConfig.numRows * gameStatus.gridConfig.cellHeight;
+    const gridWidth = gameStatus.gridConfig.numCols * gameStatus.gridConfig.cellWidth;
     // draw horizontal lines
     for (let i = 0; i <= gameStatus.gridConfig.numRows; i++) {
-      drawLine(ctx, 0, i * gameStatus.gridConfig.cellHeight, gameStatus.canvasConfig.width, i * gameStatus.gridConfig.cellHeight);
+      drawLine(
+        ctx,
+        0,
+        i * gameStatus.gridConfig.cellHeight,
+        gridWidth,
+        i * gameStatus.gridConfig.cellHeight,
+      );
     }
     // draw vertical lines
     for (let i = 0; i <= gameStatus.gridConfig.numCols; i++) {
-      drawLine(ctx, i * gameStatus.gridConfig.cellWidth, 0, i * gameStatus.gridConfig.cellWidth, gameStatus.canvasConfig.height);
+      drawLine(
+        ctx,
+        i * gameStatus.gridConfig.cellWidth,
+        0,
+        i * gameStatus.gridConfig.cellWidth,
+        gridHeight,
+      );
     }
   }
 }
 
-const grid = new Grid();
-
-export { grid };
+export { Grid };
