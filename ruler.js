@@ -62,7 +62,6 @@ class Ruler {
   canflip(x, y, direction, flip, depth = 0) {
     const newX = x + direction[0];
     const newY = y + direction[1];
-    console.log(newX, newY, this.board[newX][newY], depth);
     try {
       // not bounded
       if (this.board[newX][newY] === null) {

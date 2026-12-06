@@ -7,6 +7,9 @@ export const gameStatus = {
     gridConfig : {
         numRows : 10,
         numCols : 10,
+        padding : 10,
+        offsetX : 0,
+        offsetY : 0,
     },
     gameConfig : {
         fps : null,

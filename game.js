@@ -45,21 +45,22 @@ class Game {
   draw() {
     this.grid.draw();
     this.BLACK_POS.forEach((pos) => {
-      this.drawPiece(pos[1], pos[0], BOARD_STATE.BLACK);
-    });
+      this.drawPiece(pos[0], pos[1], BOARD_STATE.BLACK);
+    }); 
     this.WHITE_POS.forEach((pos) => {
-      this.drawPiece(pos[1], pos[0], BOARD_STATE.WHITE);
+      this.drawPiece(pos[0], pos[1], BOARD_STATE.WHITE);
     });
   }
 
   drawPiece(row, col, color) {
     const ctx = gameStatus.context;
+    const { offsetX, offsetY, cellWidth, cellHeight } = gameStatus.gridConfig;
 
     drawCircle(
       ctx,
-      row * gameStatus.gridConfig.cellWidth,
-      col * gameStatus.gridConfig.cellHeight,
-      gameStatus.gridConfig.cellWidth / 2,
+      offsetX + col * cellWidth,
+      offsetY + row * cellHeight,
+      cellWidth / 2,
       color,
     );
   }
