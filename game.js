@@ -5,6 +5,7 @@ import { drawCircle } from "./grid-helpers.js";
 export const BOARD_STATE = {
   BLACK: "black",
   WHITE: "red",
+  PLAYABLE: "grey",
   EMPTY: null,
 };
 

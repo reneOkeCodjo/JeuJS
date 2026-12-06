@@ -18,19 +18,20 @@ class Ruler {
   canplay(x, y, flip = false) {
     if (this.board[x][y] !== null) return false;
     let canplay = false;
-    this.directionsAllowed.forEach((direction) => {
+    for (const direction of this.directionsAllowed) {
       if (this.canflip(x, y, direction, flip)) {
-        if (!flip) return true;
         canplay = true;
-        this.board[x][y] = this.CURRENT_PLAYER;
-        if (this.CURRENT_PLAYER === BOARD_STATE.BLACK) {
-            this.addPos(x, y, game.BLACK_POS);
-        }
-        else {
-            this.addPos(x, y, game.WHITE_POS);
-        }
+        if (!flip) break;
       }
-    });
+    }
+    if (canplay && flip) {
+      this.board[x][y] = this.CURRENT_PLAYER;
+      if (this.CURRENT_PLAYER === BOARD_STATE.BLACK) {
+        this.addPos(x, y, game.BLACK_POS);
+      } else {
+        this.addPos(x, y, game.WHITE_POS);
+      }
+    }
     return canplay;
   }
 

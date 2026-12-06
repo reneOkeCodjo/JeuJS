@@ -5,8 +5,8 @@ export const gameStatus = {
         height : null,
     },
     gridConfig : {
-        numRows : 10,
-        numCols : 10,
+        numRows : 5,
+        numCols : 5,
         padding : 10,
         offsetX : 0,
         offsetY : 0,

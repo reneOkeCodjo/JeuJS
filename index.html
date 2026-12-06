@@ -33,20 +33,46 @@
         cursor: pointer;
       }
 
-      #score-panel {
+      .game-info {
         align-self: center;
+        text-align: center;
       }
     </style>
   </head>
   <body>
     <div id="ui">
       <button class="button" id="reset-button">Reset</button>
+      <div id="gid-config-panel">
+        <input type="range" name="num-rows" id="num-rows-range" min="3" max="10" value="5">
+        <span id="num-rows-value">5</span>
+        <input type="range" name="num-cols" id="num-cols-range" min="3" max="10" value="5">
+        <span id="num-cols-value">5</span>
+
+        <script>
+          const numRowsRange = document.getElementById("num-rows-range");
+          const numRowsValue = document.getElementById("num-rows-value");
+          numRowsRange.addEventListener("input", () => {
+            numRowsValue.textContent = numRowsRange.value;
+          });
+          const numColsRange = document.getElementById("num-cols-range");
+          const numColsValue = document.getElementById("num-cols-value");
+          numColsRange.addEventListener("input", () => {
+            numColsValue.textContent = numColsRange.value;
+          });
+        </script>
+      </div>
+
     </div>
-    <div id="score-panel">
-      Black:
-      <span id="score-black">2</span>
-      White:
-      <span id="score-white">2</span>
+    <div id="game-info-panel">
+      <div class="game-info" id="game-current-player">
+        Current Player: <span id="game-current-player-text">Black</span>
+      </div>
+      <div class="game-info" id="score-panel">
+        Black:
+        <span id="score-black">2</span>
+        White:
+        <span id="score-white">2</span>
+      </div>
     </div>
     <div id="game-panel"></div>
     <script type="module" src="init-canvas.js"></script>
