@@ -45,12 +45,11 @@ class Game {
   
   draw() {
     this.grid.draw();
-    this.board.forEach((row, rowIndex) => {
-      row.forEach((col, colIndex) => {
-        if (col !== null) {
-          this.drawPiece(rowIndex, colIndex, col);
-        }
-      });
+    this.BLACK_POS.forEach((pos) => {
+      this.drawPiece(pos[1], pos[0], BOARD_STATE.BLACK);
+    });
+    this.WHITE_POS.forEach((pos) => {
+      this.drawPiece(pos[1], pos[0], BOARD_STATE.WHITE);
     });
   }
 
@@ -68,4 +67,5 @@ class Game {
 }
 
 const game = new Game();
+
 export { game };
