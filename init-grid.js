@@ -1,62 +1,34 @@
-import { canvas } from "./init-canvas.js";
+import { gameStatus } from "./game-status.js";
+import { drawLine } from "./grid-helpers.js";
 
-const ctx = canvas.getContext("2d");
-
-/***
- * Init grid constants
- */
-
-const drawLine = (x1, y1, x2, y2) => {
-  ctx.strokeStyle = "white";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
-};
+const ctx = gameStatus.context;
 
 class Grid {
-  constructor(NUM_ROWS, NUM_COLS) {
-    this.NUM_ROWS = NUM_ROWS;
-    this.NUM_COLS = NUM_COLS;
-    const CELL_WIDTH = canvas.width / NUM_COLS;
-    const CELL_HEIGHT = canvas.height / NUM_ROWS;
+  constructor() {
+    const NUM_ROWS = gameStatus.gridConfig.numRows;
+    const NUM_COLS = gameStatus.gridConfig.numCols;
+    this.grid = Array.from({ length: NUM_ROWS }, () =>
+      Array.from({ length: NUM_COLS }, () => null),
+    );
 
-    /****
-     * Make a sqare cells is done by making
-     * the height equal to the width if the width is the smaller dimension.
-     * Otherwise, make the width equal to the height.
-     */
-    this.CELL_WIDTH = CELL_WIDTH;
-    this.CELL_HEIGHT = CELL_HEIGHT < CELL_WIDTH ? CELL_HEIGHT : CELL_WIDTH;
-    this.grid = Array.from({ length: NUM_ROWS * NUM_COLS });
+    this.computeCellSize();
   }
-
-  setCell(row, col, value) {
-    this.grid[row * this.NUM_COLS + col] = value;
+  computeCellSize() {
+    gameStatus.gridConfig.cellWidth = gameStatus.canvasConfig.width / gameStatus.gridConfig.numCols;
+    gameStatus.gridConfig.cellHeight = gameStatus.canvasConfig.height / gameStatus.gridConfig.numRows;
   }
-
-  getCell(row, col) {
-    return this.grid[row * this.NUM_COLS + col];
-  }
-
   draw() {
-    for (let row = 0; row <= this.NUM_ROWS; row++) {
-      drawLine(
-        0,
-        row * this.CELL_HEIGHT,
-        this.NUM_COLS * this.CELL_WIDTH,
-        row * this.CELL_HEIGHT,
-      );
+    // draw horizontal lines
+    for (let i = 0; i <= gameStatus.gridConfig.numRows; i++) {
+      drawLine(ctx, 0, i * gameStatus.gridConfig.cellHeight, gameStatus.canvasConfig.width, i * gameStatus.gridConfig.cellHeight);
     }
-    for (let col = 0; col <= this.NUM_COLS; col++) {
-      drawLine(
-        col * this.CELL_WIDTH,
-        0,
-        col * this.CELL_WIDTH,
-        this.NUM_COLS * this.CELL_HEIGHT,
-      );
+    // draw vertical lines
+    for (let i = 0; i <= gameStatus.gridConfig.numCols; i++) {
+      drawLine(ctx, i * gameStatus.gridConfig.cellWidth, 0, i * gameStatus.gridConfig.cellWidth, gameStatus.canvasConfig.height);
     }
   }
 }
-export { Grid };
+
+const grid = new Grid();
+
+export { grid };
