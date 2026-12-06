@@ -22,6 +22,7 @@ document.addEventListener("click", (event) => {
   const xrow = col;
   const ycol = row;
 
-  if (ruler.canplay(xrow, ycol)) {
+  if (ruler.canplay(xrow, ycol, true)) {
+    
   }
 });

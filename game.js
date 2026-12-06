@@ -41,7 +41,6 @@ class Game {
       this.board[pos[0]][pos[1]] = BOARD_STATE.WHITE;
     });
   }
-
   
   draw() {
     this.grid.draw();

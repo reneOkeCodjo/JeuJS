@@ -4,7 +4,6 @@ class Ruler {
     constructor (game) {
         this.board = game.board;
         this.CURRENT_PLAYER = BOARD_STATE.BLACK;
-        this.OPPONENT_PLAYER = BOARD_STATE.WHITE;
         this.directionsAllowed = [
             [-1, -1],
             [-1, 0],
@@ -16,20 +15,21 @@ class Ruler {
             [1, 1],
         ]
     }
-    canplay(x, y) {
+    canplay(x, y, flip = false) {
         if (this.board[x][y] !== null) return false
-
+        let canplay = false;
         this.directionsAllowed.forEach(direction => {
-            if (this.isBoundedByIn(x, y, direction)) {
+            if (this.canflip(x, y, direction, flip)) {
+                if (!flip) return true;
+                canplay = true;
                 this.board[x][y] = this.CURRENT_PLAYER;
                 game.BLACK_POS.push([x, y]);
-                return true;
             }
         })
-        return false
+        return canplay;
     }   
 
-    isBoundedByIn(x, y, direction, depth = 0) {
+    canflip(x, y, direction, flip, depth = 0) {
         const newX = x + direction[0];
         const newY = y + direction[1];
         console.log(newX, newY, this.board[newX][newY], depth);
@@ -43,8 +43,16 @@ class Ruler {
                 if (this.board[newX][newY] === this.CURRENT_PLAYER) return true
             }
             
-            if (this.board[newX][newY] === this.OPPONENT_PLAYER) {
-                return this.isBoundedByIn(newX, newY, direction, ++depth);
+            if (this.board[newX][newY] !== this.CURRENT_PLAYER) {
+                if (this.canflip(newX, newY, direction, flip, ++depth)) {
+                    if (flip) {
+                        this.board[newX][newY] = this.CURRENT_PLAYER;
+                        game.BLACK_POS.push([newX, newY]);
+                        game.WHITE_POS = game.WHITE_POS.filter(pos => pos[0] !== newX && pos[1] !== newY);
+                    }
+                    return true;
+                }
+                return false;
             }
 
         } catch (error) {
