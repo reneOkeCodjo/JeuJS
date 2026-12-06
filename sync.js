@@ -1,5 +1,5 @@
 import { gameStatus } from "./game-status.js";
-import { mousePositionDebug, cellPositionDebug } from "./debug.js";
+import { mousePositionDebug, cellPositionDebug, currentPlayerDebug } from "./debug.js";
 import { BOARD_STATE, game } from "./game.js";
 import { ruler } from "./ruler.js";
 
@@ -23,6 +23,8 @@ document.addEventListener("click", (event) => {
   const ycol = row;
 
   if (ruler.canplay(xrow, ycol, true)) {
-    
+    ruler.switchPlayer();
+    currentPlayerDebug(ruler.CURRENT_PLAYER);
+    console.log(game.BLACK_POS, game.WHITE_POS);
   }
 });

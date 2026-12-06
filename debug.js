@@ -77,4 +77,23 @@ const cellPositionDebug = (xpos, ypos) => {
     cellPositionElement.textContent = `Cell Position: ${xpos}, ${ypos}`;
 }
 
-export { frameDebug, gridPositionDebug, mousePositionDebug, cellPositionDebug };
+const currentPlayerElement = createElement("div", {
+    id: "current-player",
+    textContent: "Current Player: Black",
+    style: {
+        position: "absolute",
+        top: "10px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        padding: "10px",
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        color: "white",
+        zIndex: "1000",
+    },
+});
+document.body.appendChild(currentPlayerElement);
+
+const currentPlayerDebug = (player) => {
+    currentPlayerElement.textContent = `Current Player: ${player}`;
+}
+export { frameDebug, gridPositionDebug, mousePositionDebug, cellPositionDebug, currentPlayerDebug };

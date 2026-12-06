@@ -8,9 +8,14 @@ const drawLine = (ctx, x1, y1, x2, y2) => {
 };
 
 const drawCircle = (ctx, x, y, radius, color) => {
+  const padding = 10;
+  const rad_padding = radius - padding / 2;
+  const centerX = x + rad_padding + padding / 2;
+  const centerY = y + rad_padding + padding / 2;
+  
   ctx.fillStyle = color;
   ctx.beginPath();
-  ctx.arc(x + radius, y + radius, radius, 0, 2 * Math.PI);
+  ctx.arc(centerX, centerY, rad_padding, 0, 2 * Math.PI);
   ctx.fill();
   ctx.closePath();
 };
