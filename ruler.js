@@ -6,14 +6,14 @@ class Ruler {
         this.CURRENT_PLAYER = BOARD_STATE.BLACK;
         this.OPPONENT_PLAYER = BOARD_STATE.WHITE;
         this.directionsAllowed = [
-            // [-1, -1],
+            [-1, -1],
             [-1, 0],
-            // [-1, 1],
+            [-1, 1],
             [0, -1],
             [0, 1],
-            // [1, -1],
+            [1, -1],
             [1, 0],
-            // [1, 1],
+            [1, 1],
         ]
     }
     canplay(x, y) {
