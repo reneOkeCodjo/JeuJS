@@ -1,16 +1,9 @@
 import { gameStatus } from "./game-status.js";
-import {
-  mousePositionDebug,
-  cellPositionDebug,
-  currentPlayerDebug,
-} from "./debug.js";
-import { BOARD_STATE, game } from "./game.js";
 import { ruler } from "./ruler.js";
 
 document.addEventListener("mousemove", (event) => {
   const x = event.clientX;
   const y = event.clientY;
-  mousePositionDebug(x, y);
 });
 
 function screenToCell(x, y) {
@@ -29,9 +22,7 @@ document.addEventListener("click", (event) => {
 
   const cell = screenToCell(x, y);
   if (!cell) return;
-  cellPositionDebug(cell.row, cell.col);
   if (ruler.canplay(cell.row, cell.col, true)) {
     ruler.switchPlayer();
-    currentPlayerDebug(ruler.CURRENT_PLAYER);
   }
 });

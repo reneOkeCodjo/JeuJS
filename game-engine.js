@@ -1,9 +1,8 @@
 import { gameStatus } from "./game-status.js";
-import { frameDebug } from "./debug.js";
 import { game } from "./game.js";
 
 const fps = 1
-frameDebug(fps);
+// frameDebug(fps);
 
 const animate = () => {
     setTimeout(() => {
