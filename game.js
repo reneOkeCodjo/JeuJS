@@ -41,12 +41,21 @@ class Game {
       this.board[pos[0]][pos[1]] = BOARD_STATE.WHITE;
     });
   }
-  
+
+  reset() {
+    const { numRows, numCols } = gameStatus.gridConfig;
+    this.board = Array.from({ length: numRows }, () =>
+      Array.from({ length: numCols }, () => null),
+    );
+    this.init();
+    console.log(this.board, this.BLACK_POS, this.WHITE_POS);
+  }
+
   draw() {
     this.grid.draw();
     this.BLACK_POS.forEach((pos) => {
       this.drawPiece(pos[0], pos[1], BOARD_STATE.BLACK);
-    }); 
+    });
     this.WHITE_POS.forEach((pos) => {
       this.drawPiece(pos[0], pos[1], BOARD_STATE.WHITE);
     });

@@ -12,6 +12,10 @@ function screenToCell(x, y) {
   return { row, col };
 }
 
+const scorePanel = els("score-panel");
+const scoreBlack = els("score-black");
+const scoreWhite = els("score-white");
+
 els("game-panel").addEventListener("click", (event) => {
   const rect = gameStatus.canvas.getBoundingClientRect();
   const x = event.clientX - rect.left;
@@ -20,6 +24,9 @@ els("game-panel").addEventListener("click", (event) => {
   const cell = screenToCell(x, y);
   if (!cell) return;
   if (ruler.canplay(cell.row, cell.col, true)) {
+    const score = ruler.getScore();
+    scoreBlack.textContent = score.black;
+    scoreWhite.textContent = score.white;
     ruler.switchPlayer();
   }
 });

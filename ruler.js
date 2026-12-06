@@ -34,6 +34,18 @@ class Ruler {
     return canplay;
   }
 
+  getScore() {
+    return {
+      black: game.BLACK_POS.length,
+      white: game.WHITE_POS.length,
+    };
+  }
+
+  reset() {
+    this.CURRENT_PLAYER = BOARD_STATE.BLACK;
+    this.board = game.board;
+  }
+
   switchPlayer() {
     this.CURRENT_PLAYER =
       this.CURRENT_PLAYER === BOARD_STATE.BLACK
