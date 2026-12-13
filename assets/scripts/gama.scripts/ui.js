@@ -1,0 +1,45 @@
+import { els } from "../helpers/helpers.js";
+import { game } from "./game.js";
+import { ruler } from "./ruler.js";
+import { computer } from "./ai.js";
+import { gameStatus } from "./game-status.js";
+
+const resetButton = els("reset-button");
+const scoreBlack = els("score-black");
+const scoreWhite = els("score-white");
+const gameCurrentPlayer = els("game-current-player-text");
+
+resetButton.addEventListener("click", () => {
+  game.reset();
+  ruler.reset();
+  const score = ruler.getScore();
+  scoreBlack.textContent = score.black;
+  scoreWhite.textContent = score.white;
+
+  gameCurrentPlayer.textContent = ruler.CURRENT_PLAYER;
+  computer.addPlayablePositions();
+});
+
+
+const numRowsRange = els("num-rows-range");
+const numRowsValue = els("num-rows-value");
+
+numRowsRange.addEventListener("input", () => {
+  numRowsValue.textContent = numRowsRange.value;
+  gameStatus.gridConfig.numRows = numRowsRange.value;
+});
+const numColsRange = els("num-cols-range");
+const numColsValue = els("num-cols-value");
+numColsRange.addEventListener("input", () => {
+  numColsValue.textContent = numColsRange.value;
+  gameStatus.gridConfig.numCols = numColsRange.value;
+});
+
+[numRowsRange, numColsRange].forEach(range => {
+  range.addEventListener("input", () => {
+    game.reset();
+    ruler.reset();
+    game.grid.computeCellSize();
+    computer.addPlayablePositions();
+  });
+});

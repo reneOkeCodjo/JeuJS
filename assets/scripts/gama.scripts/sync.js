@@ -1,5 +1,5 @@
 import { gameStatus } from "./game-status.js";
-import { els } from "./helpers.js";
+import { els } from "../helpers/helpers.js";
 import { ruler } from "./ruler.js";
 import { computer } from "./ai.js";
 

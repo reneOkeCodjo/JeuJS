@@ -1,5 +1,5 @@
 import { gameStatus } from "./game-status.js";
-import { drawLine } from "./grid-helpers.js";
+import { drawLine } from "../helpers/grid-helpers.js";
 
 const ctx = gameStatus.context;
 

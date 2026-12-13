@@ -1,5 +1,5 @@
 import { initCanvas, updateCanvasConfig } from "./game-status.js";
-import { createElement, els } from "./helpers.js";
+import { createElement, els } from "../helpers/helpers.js";
 
 const body = document.body;
 const gamePanel = els("game-panel");

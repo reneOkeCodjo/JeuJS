@@ -1,6 +1,6 @@
 import { Grid } from "./init-grid.js";
 import { gameStatus } from "./game-status.js";
-import { drawCircle } from "./grid-helpers.js";
+import { drawCircle } from "../helpers/grid-helpers.js";
 
 export const BOARD_STATE = {
   BLACK: "black",
@@ -49,7 +49,6 @@ class Game {
       Array.from({ length: numCols }, () => null),
     );
     this.init();
-    console.log(this.board, this.BLACK_POS, this.WHITE_POS);
   }
 
   draw() {

@@ -11,9 +11,10 @@ class Computer {
   addPlayablePositions() {
     this.playablePositions = [];
     this.game.board.forEach((row, rowIndex) => {
-        row.forEach((cell, colIndex) => {
-            if (cell === null) {
+      row.forEach((cell, colIndex) => {
+        if (cell === null) {
                 if (ruler.canplay(rowIndex, colIndex, false)) {
+                  console.log(this)
                     this.playablePositions.push({ row: rowIndex, col: colIndex });
                 }
             }

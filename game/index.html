@@ -16,6 +16,11 @@
       #ui {
         flex: 0 0 auto;
         align-self: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
       }
       #game-panel {
         flex: 1;
@@ -33,6 +38,7 @@
         cursor: pointer;
       }
 
+
       .game-info {
         align-self: center;
         text-align: center;
@@ -47,25 +53,12 @@
         <span id="num-rows-value">5</span>
         <input type="range" name="num-cols" id="num-cols-range" min="3" max="10" value="5">
         <span id="num-cols-value">5</span>
-
-        <script>
-          const numRowsRange = document.getElementById("num-rows-range");
-          const numRowsValue = document.getElementById("num-rows-value");
-          numRowsRange.addEventListener("input", () => {
-            numRowsValue.textContent = numRowsRange.value;
-          });
-          const numColsRange = document.getElementById("num-cols-range");
-          const numColsValue = document.getElementById("num-cols-value");
-          numColsRange.addEventListener("input", () => {
-            numColsValue.textContent = numColsRange.value;
-          });
-        </script>
       </div>
 
     </div>
     <div id="game-info-panel">
       <div class="game-info" id="game-current-player">
-        Current Player: <span id="game-current-player-text">Black</span>
+        Current Player: <span id="game-current-player-text">black</span>
       </div>
       <div class="game-info" id="score-panel">
         Black:
@@ -75,11 +68,11 @@
       </div>
     </div>
     <div id="game-panel"></div>
-    <script type="module" src="init-canvas.js"></script>
-    <script type="module" src="resize.js"></script>
-    <script type="module" src="init-grid.js"></script>
-    <script type="module" src="game-engine.js"></script>
-    <script type="module" src="sync.js"></script>
-    <script type="module" src="ui.js"></script>
+    <script type="module" src="scripts/init-canvas.js"></script>
+    <script type="module" src="scripts/resize.js"></script>
+    <script type="module" src="scripts/init-grid.js"></script>
+    <script type="module" src="scripts/game-engine.js"></script>
+    <script type="module" src="scripts/sync.js"></script>
+    <script type="module" src="scripts/ui.js"></script>
   </body>
 </html>
