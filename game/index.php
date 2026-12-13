@@ -1,3 +1,11 @@
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+  header('Location: /auth');
+  exit;
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -47,7 +55,10 @@
   </head>
   <body>
     <div id="ui">
-      <button class="button" id="reset-button">Reset</button>
+      <div id="button-container">
+        <button class="button" id="reset-button">Reset</button>
+        <button class="button" id="logout-button">Logout</button>
+      </div>
       <div id="gid-config-panel">
         <input type="range" name="num-rows" id="num-rows-range" min="3" max="10" value="5">
         <span id="num-rows-value">5</span>
@@ -68,11 +79,11 @@
       </div>
     </div>
     <div id="game-panel"></div>
-    <script type="module" src="scripts/init-canvas.js"></script>
-    <script type="module" src="scripts/resize.js"></script>
-    <script type="module" src="scripts/init-grid.js"></script>
-    <script type="module" src="scripts/game-engine.js"></script>
-    <script type="module" src="scripts/sync.js"></script>
-    <script type="module" src="scripts/ui.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/init-canvas.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/resize.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/init-grid.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/game-engine.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/sync.js"></script>
+    <script type="module" src="../assets/scripts/game.scripts/ui.js"></script>
   </body>
 </html>

@@ -5,6 +5,7 @@ import { computer } from "./ai.js";
 import { gameStatus } from "./game-status.js";
 
 const resetButton = els("reset-button");
+const logoutButton = els("logout-button");
 const scoreBlack = els("score-black");
 const scoreWhite = els("score-white");
 const gameCurrentPlayer = els("game-current-player-text");
@@ -43,3 +44,17 @@ numColsRange.addEventListener("input", () => {
     computer.addPlayablePositions();
   });
 });
+
+logoutButton.addEventListener("click", () => {
+  // request auth/logout.php 
+  fetch("/auth/logout.php", {
+    method: "POST",
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      window.location.href = "/auth";
+    }
+  });
+});
+

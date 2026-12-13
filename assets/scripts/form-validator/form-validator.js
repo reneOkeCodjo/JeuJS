@@ -82,5 +82,5 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  e.submit();
+  form.submit();
 });

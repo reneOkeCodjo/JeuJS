@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../database/ressources/connect-db.php';
-
 /**
  * Login user
  * @param string $username
@@ -19,9 +18,33 @@ function loginUser(string $username, string $password)
         $result = $stmt->execute();
         return $result->fetchArray();
     } catch (Exception $e) {
-        throw new Exception('Could not connect to the database');
+        throw new Exception('Could not login user');
     }
 }
+
+/**
+ * Register user
+ * @param string $username
+ * @param string $password
+ * @param SQLite3 $db
+ * @return array|false
+ */
+function registerUser(string $username, string $password)
+{
+    $db = connectDatabase();
+    try {
+        $sql = "insert into users (username, password) values (:username, :password)";
+        $stmt = $db->prepare($sql);
+        $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+        $stmt->bindValue(':password', $password, SQLITE3_TEXT);
+        $result = $stmt->execute();
+        return $db->lastInsertRowId();  // return the id of the inserted user
+    } catch (Exception $e) {
+        throw new Exception('Could not register user');
+    }
+}
+
+
 $page = "login";
 if (isset($_GET['action']) && $_GET['action'] == 'register') {
     $page = 'register';
@@ -35,11 +58,25 @@ if (!empty($_POST)) {
     if (isset($_POST['username']) && isset($_POST['password'])) {
         $username = $_POST['username'];
         $password = $_POST['password'];
+        $action = $_POST['action'];
+        if ($action == 'login') {
         $user = loginUser($username, $password);
-        if ($user) {
-            
-        } else {
-            $message = 'Login failed';
+            if ($user) {
+                // start sessions
+                session_start();
+                $_SESSION['user'] = $user;
+                header('Location: /game');
+            } else {
+                $message = 'Login failed';
+            }
+        } else if ($action == 'register') {
+            $user = registerUser($username, $password);
+            if ($user) {
+                // start sessions
+                session_start();
+                $_SESSION['user'] = $user;
+                header('Location: /game');
+            }
         }
     }
 }
@@ -76,7 +113,9 @@ if (!empty($_POST)) {
                 <p id="password-error"></p>
             </div>
 
-            <button type="submit">Login</button>
+            <!-- submit button --> 
+            <button type="submit"><?php echo ucfirst($page); ?></button>
+            <input type="hidden" name="action" value="<?php echo $page; ?>">
 
             <!-- links -->
             <?php if (isset($page) && $page == 'register') { ?>
