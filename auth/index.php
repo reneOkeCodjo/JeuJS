@@ -37,7 +37,7 @@ if (!empty($_POST)) {
         $password = $_POST['password'];
         $user = loginUser($username, $password);
         if ($user) {
-            $message = 'Login successful';
+            
         } else {
             $message = 'Login failed';
         }
@@ -52,7 +52,7 @@ if (!empty($_POST)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo ucfirst($page); ?> Page</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 
 <body>
@@ -68,7 +68,7 @@ if (!empty($_POST)) {
                 <input type="text" name="username" id="username" placeholder="Username">
                 <p id="username-error"></p>
             </div>
-            
+
             <!-- password group -->
             <div class="password-group">
                 <label for="password">Password</label>

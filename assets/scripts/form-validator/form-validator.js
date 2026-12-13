@@ -66,7 +66,7 @@ const validatePassword = (password) => {
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  
+
   const usernameInput = els("username");
   const passwordInput = els("password");
   const message = els("message");
