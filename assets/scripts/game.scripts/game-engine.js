@@ -2,8 +2,6 @@ import { gameStatus } from "./game-status.js";
 import { game } from "./game.js";
 import { computer } from "./ai.js";
 
-const fps = 1
-// frameDebug(fps);
 
 computer.addPlayablePositions();
 
@@ -13,7 +11,7 @@ const animate = () => {
         game.draw();
         computer.draw();
         requestAnimationFrame(animate);
-    }, 1000 / fps);
+    }, 1000 / gameStatus.gameConfig.fps);
 }
 
 animate();

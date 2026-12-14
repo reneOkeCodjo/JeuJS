@@ -9,12 +9,8 @@ body.style.padding = "0";
 body.style.margin = "0";
 
 // create a canvas element
-const canvas = createElement("canvas", {
-    style: {
-        backgroundColor: "white",
-        display: "block",
-    }
-});
+const canvas = createElement("canvas", {});
+
 initCanvas(canvas);
 
 // Get window width and height
@@ -23,7 +19,6 @@ const height = gamePanel.clientHeight;
 
 // Set canvas width and height
 updateCanvasConfig(width, height);
-
 
 // Append canvas to body
 gamePanel.appendChild(canvas);

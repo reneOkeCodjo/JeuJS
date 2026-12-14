@@ -10,27 +10,31 @@ const scoreBlack = els("score-black");
 const scoreWhite = els("score-white");
 const gameCurrentPlayer = els("game-current-player-text");
 
+
+
+// Reset game event listener
 resetButton.addEventListener("click", () => {
   game.reset();
   ruler.reset();
   const score = ruler.getScore();
   scoreBlack.textContent = score.black;
   scoreWhite.textContent = score.white;
-
   gameCurrentPlayer.textContent = ruler.CURRENT_PLAYER;
   computer.addPlayablePositions();
 });
 
-
-const numRowsRange = els("num-rows-range");
+// Grid configuration panel event listeners
+/* const numRowsRange = els("num-rows-range");
 const numRowsValue = els("num-rows-value");
 
 numRowsRange.addEventListener("input", () => {
   numRowsValue.textContent = numRowsRange.value;
   gameStatus.gridConfig.numRows = numRowsRange.value;
 });
+
 const numColsRange = els("num-cols-range");
 const numColsValue = els("num-cols-value");
+
 numColsRange.addEventListener("input", () => {
   numColsValue.textContent = numColsRange.value;
   gameStatus.gridConfig.numCols = numColsRange.value;
@@ -44,7 +48,7 @@ numColsRange.addEventListener("input", () => {
     computer.addPlayablePositions();
   });
 });
-
+ */
 logoutButton.addEventListener("click", () => {
   // request auth/logout.php 
   fetch("/auth/logout.php", {
