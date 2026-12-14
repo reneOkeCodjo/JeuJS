@@ -11,24 +11,43 @@ function loginUser(string $username, string $password)
 {
     try {
         $db = connectDatabase();
-        $sql = "select * from users where username = :username and password = :password";
+
+        // Check if username exists
+        $sql = "select id from users where username = :username";
         $stmt = $db->prepare($sql);
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
-        $stmt->bindValue(':password', $password, SQLITE3_TEXT);
         $result = $stmt->execute();
-        if ($result->fetchArray()) {
+        if (!$result->fetchArray()) {
             return [
-                'success' => true,
-                'data' => [
-                    'id' => $result->fetchArray()['id'],
-                    'username' => $result->fetchArray()['username'],
-                ],
+                'success' => false,
+                'data' => null,
+                'message' => "Invalid username or password"
             ];
         }
+
+        // Check if password is correct
+        $sql = "select password from users where username = :username";
+        $stmt = $db->prepare($sql);
+        $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+        $result = $stmt->execute();
+        $result = $result->fetchArray();
+        $passwordHash = $result['password'];
+        if (!password_verify($password, $passwordHash)) {
+            return [
+                'success' => false,
+                'data' => null,
+                'message' => "Invalid password"
+            ];
+        }
+
+        // Return user data
         return [
-            'success' => false,
-            'data' => null,
-            'message' => "Invalid username or password"
+            'success' => true,
+            'data' => [
+                'id' => $result['id'],
+                'username' => $result['username'],
+            ],
+            'message' => "User logged in successfully"
         ];
     } catch (Exception $e) {
         return [

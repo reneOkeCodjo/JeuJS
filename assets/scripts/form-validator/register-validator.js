@@ -36,6 +36,7 @@ const validateForm = (e) => {
   }
 
   // Submit the form
+  form.submit();
 };
 
 form.addEventListener("submit", validateForm);

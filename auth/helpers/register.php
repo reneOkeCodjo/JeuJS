@@ -69,14 +69,17 @@ function registerUser(string $username, string $password)
         $sql = "insert into users (username, password) values (:username, :password)";
         $stmt = $db->prepare($sql);
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+
+        // Hash password
+        $password = password_hash($password, PASSWORD_DEFAULT);
         $stmt->bindValue(':password', $password, SQLITE3_TEXT);
         $stmt->execute();
         return [
             'success' => true,
-            'message' => "User registered successfully",
             'data' => [
                 'id' => $db->lastInsertRowId(),
-            ]
+            ],
+            'message' => "User registered successfully"
         ];
     } catch (Exception $e) {
         return [
