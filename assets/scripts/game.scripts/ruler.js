@@ -15,6 +15,13 @@ class Ruler {
       [1, 1],
     ];
   }
+  /**
+   * Check if the player can play in the given position
+   * @param {number} x - The x coordinate of the position
+   * @param {number} y - The y coordinate of the position
+   * @param {boolean} flip - Whether to flip the pieces
+   * @returns {boolean} - True if the player can play in the given position, false otherwise
+   */
   canplay(x, y, flip = false) {
     if (this.board[x][y] !== null) return false;
     let canplay = false;
@@ -24,6 +31,7 @@ class Ruler {
         if (!flip) break;
       }
     }
+
     if (canplay && flip) {
       this.board[x][y] = this.CURRENT_PLAYER;
       if (this.CURRENT_PLAYER === BOARD_STATE.BLACK) {
@@ -35,6 +43,10 @@ class Ruler {
     return canplay;
   }
 
+  /**
+   * Get the score of the game
+   * @returns {object} - The score of the game
+   */
   getScore() {
     return {
       black: game.BLACK_POS.length,
@@ -61,6 +73,7 @@ class Ruler {
   removePos(x, y, list) {
     return list.filter((pos) => !(pos[0] === x && pos[1] === y));
   }
+  
   updateBoard(x, y) {
     this.board[x][y] = this.CURRENT_PLAYER;
     if (this.CURRENT_PLAYER === BOARD_STATE.BLACK) {
@@ -72,6 +85,15 @@ class Ruler {
     }
   }
 
+  /**
+   * Check if the player can flip the pieces in the given direction
+   * @param {number} x - The x coordinate of the position
+   * @param {number} y - The y coordinate of the position
+   * @param {array} direction - The direction to check
+   * @param {boolean} flip - Whether to flip the pieces
+   * @param {number} depth - The depth of the recursion
+   * @returns {boolean} - True if the player can flip the pieces in the given direction, false otherwise
+   */
   canflip(x, y, direction, flip, depth = 0) {
     const newX = x + direction[0];
     const newY = y + direction[1];

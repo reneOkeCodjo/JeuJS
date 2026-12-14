@@ -3,9 +3,9 @@ import { gameStatus } from "./game-status.js";
 import { drawCircle } from "../helpers/grid-helpers.js";
 
 export const BOARD_STATE = {
-  BLACK: "black",
-  WHITE: "red",
-  PLAYABLE: "grey",
+  BLACK: "noir",
+  WHITE: "blanc",
+  PLAYABLE: "gris",
   EMPTY: null,
 };
 
@@ -54,10 +54,10 @@ class Game {
   draw() {
     this.grid.draw();
     this.BLACK_POS.forEach((pos) => {
-      this.drawPiece(pos[0], pos[1], BOARD_STATE.BLACK);
+      this.drawPiece(pos[0], pos[1], "black");
     });
     this.WHITE_POS.forEach((pos) => {
-      this.drawPiece(pos[0], pos[1], BOARD_STATE.WHITE);
+      this.drawPiece(pos[0], pos[1], "white");
     });
   }
 

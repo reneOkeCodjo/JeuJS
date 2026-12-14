@@ -14,7 +14,6 @@ class Computer {
       row.forEach((cell, colIndex) => {
         if (cell === null) {
                 if (ruler.canplay(rowIndex, colIndex, false)) {
-                  console.log(this)
                     this.playablePositions.push({ row: rowIndex, col: colIndex });
                 }
             }
@@ -24,7 +23,7 @@ class Computer {
 
   draw() {
     this.playablePositions.forEach((position) => {
-      this.game.drawPiece(position.row, position.col, BOARD_STATE.PLAYABLE);
+      this.game.drawPiece(position.row, position.col, "grey");
     });
   }
 }

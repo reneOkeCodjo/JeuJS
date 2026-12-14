@@ -8,7 +8,7 @@ const resetButton = els("reset-button");
 const logoutButton = els("logout-button");
 const scoreBlack = els("score-black");
 const scoreWhite = els("score-white");
-const gameCurrentPlayer = els("game-current-player-text");
+const gameCurrentPlayer = els("game-current-player");
 
 
 
@@ -19,7 +19,7 @@ resetButton.addEventListener("click", () => {
   const score = ruler.getScore();
   scoreBlack.textContent = score.black;
   scoreWhite.textContent = score.white;
-  gameCurrentPlayer.textContent = ruler.CURRENT_PLAYER;
+  gameCurrentPlayer.textContent = `Au ${ruler.CURRENT_PLAYER} de jouer ...`;
   computer.addPlayablePositions();
 });
 

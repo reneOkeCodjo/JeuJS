@@ -60,19 +60,55 @@ if (!isset($_SESSION['user'])) {
     }
 
     .game-info {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .game-score {
       align-self: center;
       text-align: center;
+      min-width: 200px;
+      max-width: 500px;
+      border-radius: 10px;
+      margin: 0 auto;
+      padding: 5px;
 
-      &>span#score-black {
-        color: white;
-        background-color: black;
-        padding: 0 5px;
+      background-color: rgb(124, 114, 114);
+
+      display: flex;
+      justify-content: space-between;
+
+      &>div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
       }
 
-      &>span#score-white {
-        color: white;
-        background-color: #f44336;
-        padding: 0 5px;
+      &>div>span {
+        --radius: 10px;
+        --score-font-size: 16px;
+
+        &.score {
+          font-size: var(--score-font-size);
+          font-weight: bold;
+        }
+
+        &.player {
+          display: inline-block;
+          width: calc(var(--radius) * 2);
+          height: calc(var(--radius) * 2);
+          border-radius: var(--radius);
+        }
+
+        &#black-player {
+          background-color: black;
+        }
+
+        &#white-player {
+          background-color: white;
+        }
       }
     }
   </style>
@@ -98,14 +134,19 @@ if (!isset($_SESSION['user'])) {
 
   <!-- Game info panel -->
   <div id="game-info-panel">
-    <div class="game-info" id="game-current-player">
-      Current Player: <span id="game-current-player-text">black</span>
+
+    <div class="game-score" id="score-panel">
+      <div>
+        <span class="player" id="black-player"></span>
+        <span class="score" id="score-black">2</span>
+      </div>
+      <div>
+        <span class="player" id="white-player"></span>
+        <span class="score" id="score-white">2</span>
+      </div>
     </div>
-    <div class="game-info" id="score-panel">
-      Black:
-      <span id="score-black">2</span>
-      White:
-      <span id="score-white">2</span>
+    <div class="game-info" id="game-current-player">
+      Au noir de jouer ...
     </div>
   </div>
 

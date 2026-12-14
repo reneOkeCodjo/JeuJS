@@ -16,9 +16,7 @@ function screenToCell(x, y) {
 
 const scoreBlack = els("score-black");
 const scoreWhite = els("score-white");
-const gameCurrentPlayer = els("game-current-player-text");
-gameCurrentPlayer.style.display = "inline-block";
-gameCurrentPlayer.style.width = "50px";
+const gameCurrentPlayer = els("game-current-player");
 
 function turnManagement(call = 0) {
   ruler.switchPlayer();
@@ -43,6 +41,6 @@ els("game-panel").addEventListener("click", (event) => {
     scoreBlack.textContent = score.black;
     scoreWhite.textContent = score.white;
     turnManagement();
-    gameCurrentPlayer.textContent = ruler.CURRENT_PLAYER;
+    gameCurrentPlayer.textContent = `Au ${ruler.CURRENT_PLAYER} de jouer ...`;
   }
 });
