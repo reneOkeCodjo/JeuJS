@@ -12,25 +12,31 @@ function validatePassword(string $password)
         'Special_Character' => '/[!@#$%^&*()_+\-=\[\]{};\':"\\|,.\/?]/',
     ];
 
-    return checker($passwordPattern, $password, function($key){
+    return checker($passwordPattern, $password, function ($key) {
         throw new Exception('Password must contain at least one ' . $key);
     });
 }
 
-function validateUsername(string $username){
+function validateUsername(string $username)
+{
     $usernamePattern = [
         'Length' => '/^.{3,20}$/',
         'Letters_And_Numbers' => '/^[a-zA-Z0-9]+$/',
     ];
-    return checker($usernamePattern, $username, function($key){
+    return checker($usernamePattern, $username, function ($key) {
         throw new Exception('Username must contain at least one ' . $key);
     });
 }
 
-function validateRegisterCredentials(string $username, string $password){
-    validateUsername($username);
-    validatePassword($password);
-    return [$username, $password];
+function validateRegisterCredentials(string $username, string $password)
+{
+    try {
+        validateUsername($username);
+        validatePassword($password);
+        return [$username, $password];
+    } catch (Exception $e) {
+        throw new Exception('Invalid credentials');
+    }
 }
 
 /**
@@ -41,16 +47,41 @@ function validateRegisterCredentials(string $username, string $password){
  */
 function registerUser(string $username, string $password)
 {
-    [$username, $password] = validateRegisterCredentials($username, $password);
-    $db = connectDatabase();
+
     try {
+        [$username, $password] = validateRegisterCredentials($username, $password);
+        $db = connectDatabase();
+
+        // Check if username already exists
+        $sql = "select id from users where username = :username";
+        $stmt = $db->prepare($sql);
+        $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+        $result = $stmt->execute();
+        if ($result->fetchArray()) {
+            return [
+                'success' => false,
+                'data' => null,
+                'message' => "Username already exists"
+            ];
+        }
+
+        // Insert user into database
         $sql = "insert into users (username, password) values (:username, :password)";
         $stmt = $db->prepare($sql);
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
         $stmt->bindValue(':password', $password, SQLITE3_TEXT);
-        $result = $stmt->execute();
-        return $db->lastInsertRowId();  // return the id of the inserted user
+        $stmt->execute();
+        return [
+            'success' => true,
+            'message' => "User registered successfully",
+            'data' => [
+                'id' => $db->lastInsertRowId(),
+            ]
+        ];
     } catch (Exception $e) {
-        throw new Exception('Could not register user');
+        return [
+            'success' => false,
+            'message' => "Could not register user"
+        ];
     }
 }
