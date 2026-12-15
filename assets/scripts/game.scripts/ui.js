@@ -10,10 +10,18 @@ const scoreBlack = els("score-black");
 const scoreWhite = els("score-white");
 const gameCurrentPlayer = els("game-current-player");
 
+const dialog = els("game-over-dialog");
+const dialogResetButton = els("game-over-reset-button");
+const dialogCloseButton = els("game-over-close-button");
 
+function closeDialog() {
+  dialog.close();
+}
 
-// Reset game event listener
-resetButton.addEventListener("click", () => {
+dialogResetButton.addEventListener("click", closeDialog);
+dialogCloseButton.addEventListener("click", closeDialog);
+
+function resetGame() {
   game.reset();
   ruler.reset();
   ruler.gameOver = false;
@@ -22,7 +30,10 @@ resetButton.addEventListener("click", () => {
   scoreWhite.textContent = score.white;
   gameCurrentPlayer.textContent = `Au ${ruler.CURRENT_PLAYER} de jouer ...`;
   computer.addPlayablePositions();
-});
+}
+
+resetButton.addEventListener("click", resetGame);
+dialogResetButton.addEventListener("click", resetGame);
 
 // Grid configuration panel event listeners
 /* const numRowsRange = els("num-rows-range");
@@ -51,15 +62,14 @@ numColsRange.addEventListener("input", () => {
 });
  */
 logoutButton.addEventListener("click", () => {
-  // request auth/logout.php 
+  // request auth/logout.php
   fetch("/auth/logout.php", {
     method: "POST",
   })
-  .then(response => response.json())
-  .then(data => {
-    if (data.success) {
-      window.location.href = "/auth";
-    }
-  });
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        window.location.href = "/auth";
+      }
+    });
 });
-

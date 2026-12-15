@@ -31,7 +31,7 @@ class Game {
       [MIDDLE_ROW + 1, MIDDLE_COL + 1],
     ];
     this.WHITE_POS = [
-      [MIDDLE_ROW, MIDDLE_COL + 1],
+      // [MIDDLE_ROW, MIDDLE_COL + 1],
       [MIDDLE_ROW + 1, MIDDLE_COL],
     ];
 

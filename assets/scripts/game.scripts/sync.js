@@ -21,17 +21,25 @@ const gameCurrentPlayer = els("game-current-player");
 function endGame() {
   ruler.gameOver = true;
   const score = ruler.getScore();
-  const whiteScore = score.white;
-  const blackScore = score.black;
-  if (whiteScore > blackScore) {
+ const { white, black } = score;
+ const dialog = els("game-over-dialog");
+ const endMessage = els("game-over-end-message");
+ const scoreElement = els("game-over-score");
+ scoreElement.textContent = `Score : ${white} - ${black}`;
+
+  if (white > black) {
     gameCurrentPlayer.textContent = `Fin de la partie, le joueur blanc a gagné`;
-  } else if (blackScore > whiteScore) {
+    endMessage.textContent = `Le joueur blanc a gagné`;
+  } else if (black > white) {
     gameCurrentPlayer.textContent = `Fin de la partie, le joueur noir a gagné`;
+    endMessage.textContent = `Le joueur noir a gagné`;
   } else {
     gameCurrentPlayer.textContent = `Fin de la partie, égalité`;
+    endMessage.textContent = `Égalité`;
   }
-  scoreBlack.textContent = blackScore;
-  scoreWhite.textContent = whiteScore;
+
+  dialog.showModal();
+
 }
 
 function turnManagement(call = 0) {

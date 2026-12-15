@@ -54,11 +54,18 @@ if (!isset($_SESSION['user'])) {
         color: white;
       }
 
-      &#logout-button {
+      &.save {
+        background-color: #4CAF50;
+        color: white;
+      }
+
+      &#logout-button, &.close {
         background-color: #f44336;
         color: white;
       }
     }
+
+
 
     .game-info {
       text-align: center;
@@ -151,6 +158,15 @@ if (!isset($_SESSION['user'])) {
     <div class="game-info" id="game-current-player">
       Au noir de jouer ...
     </div>
+
+    <dialog id="game-over-dialog">
+      <h2>Fin de la partie</h2>
+      <p id="game-over-end-message"></p>
+      <p id="game-over-score"></p>
+      <button class="button" id="game-over-reset-button">Recommencer</button>
+      <button class="button save" id="game-over-save-button">Save Score</button>
+      <button class="button close" id="game-over-close-button">close</button>
+    </dialog>
   </div>
 
   <!-- Game canvas -->
