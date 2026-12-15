@@ -45,7 +45,7 @@ if (!isset($_SESSION['user'])) {
 
 
     .button {
-      padding: 10px 20px;
+      padding: 5px 10px;
       border: none;
       cursor: pointer;
 
@@ -59,13 +59,16 @@ if (!isset($_SESSION['user'])) {
         color: white;
       }
 
-      &#logout-button, &.close {
+      &#logout-button,
+      &.close {
         background-color: #f44336;
         color: white;
       }
     }
 
-
+    dialog#game-over-dialog {
+      width: 300px;
+    }
 
     .game-info {
       text-align: center;
@@ -92,7 +95,13 @@ if (!isset($_SESSION['user'])) {
         align-items: center;
         justify-content: center;
         gap: 5px;
+
+        &:first-child {
+          flex-direction: row-reverse;
+        }
       }
+
+
 
       &>div>span {
         --radius: 10px;
@@ -119,8 +128,6 @@ if (!isset($_SESSION['user'])) {
         }
       }
     }
-
-    
   </style>
 </head>
 

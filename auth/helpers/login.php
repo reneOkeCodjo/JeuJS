@@ -26,7 +26,7 @@ function loginUser(string $username, string $password)
         }
 
         // Check if password is correct
-        $sql = "select password from users where username = :username";
+        $sql = "select id, username, password from users where username = :username";
         $stmt = $db->prepare($sql);
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
         $result = $stmt->execute();

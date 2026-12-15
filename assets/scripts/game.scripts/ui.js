@@ -18,10 +18,13 @@ function closeDialog() {
   dialog.close();
 }
 
-dialogResetButton.addEventListener("click", closeDialog);
 dialogCloseButton.addEventListener("click", closeDialog);
 
 function resetGame() {
+  dialog.close();
+  dialogSaveButton.disabled = false;
+  dialogSaveButton.textContent = "Save Score";
+
   game.reset();
   ruler.reset();
   ruler.gameOver = false;
@@ -73,3 +76,30 @@ logoutButton.addEventListener("click", () => {
       }
     });
 });
+
+const dialogSaveButton = els("game-over-save-button")
+
+function saveScore() {
+  const score = ruler.getScore();
+  const { white, black } = score;
+  dialogSaveButton.disabled = true;
+  dialogSaveButton.textContent = "Saving...";
+
+  fetch("/game/helpers/save-score.php", {
+    method: "POST",
+    body: JSON.stringify({ white, black }),
+  }).then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        setTimeout(() => {
+          dialogSaveButton.textContent = "Saved";
+        }, 500);
+      } else {
+        dialogSaveButton.disabled = false;
+        alert(data.message || "Failed to save score");
+      }
+    }).catch(_ => {
+      dialogSaveButton.disabled = false;
+    });
+}
+dialogSaveButton.addEventListener("click", saveScore);
