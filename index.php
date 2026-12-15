@@ -180,12 +180,12 @@ if (!isset($_SESSION['user'])) {
   <div id="game-panel"></div>
 
   <!-- Game scripts -->
-  <script type="module" src="../assets/scripts/game.scripts/init-canvas.js"></script>
-  <script type="module" src="../assets/scripts/game.scripts/resize.js"></script>
-  <script type="module" src="../assets/scripts/game.scripts/init-grid.js"></script>
-  <script type="module" src="../assets/scripts/game.scripts/game-engine.js"></script>
-  <script type="module" src="../assets/scripts/game.scripts/sync.js"></script>
-  <script type="module" src="../assets/scripts/game.scripts/ui.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/init-canvas.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/resize.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/init-grid.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/game-engine.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/sync.js"></script>
+  <script type="module" src="assets/scripts/game.scripts/ui.js"></script>
 </body>
 
 </html>

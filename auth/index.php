@@ -34,7 +34,7 @@ if (!empty($_POST)) {
         if ($response['success']) {
             session_start();
             $_SESSION['user'] = $response['data'];
-            header('Location: /game');
+            header('Location: /');
         } else {
             $message = $response['message'];
         }
