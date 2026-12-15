@@ -64,7 +64,6 @@ class Game {
   drawPiece(row, col, color) {
     const ctx = gameStatus.context;
     const { offsetX, offsetY, cellWidth, cellHeight } = gameStatus.gridConfig;
-
     drawCircle(
       ctx,
       offsetX + col * cellWidth,

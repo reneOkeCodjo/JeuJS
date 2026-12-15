@@ -14,6 +14,7 @@ class Ruler {
       [1, 0],
       [1, 1],
     ];
+    this.gameOver = false;
   }
   /**
    * Check if the player can play in the given position

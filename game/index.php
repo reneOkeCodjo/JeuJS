@@ -22,6 +22,7 @@ if (!isset($_SESSION['user'])) {
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      gap: 5px;
       font-family: Arial, sans-serif;
     }
 
@@ -37,8 +38,8 @@ if (!isset($_SESSION['user'])) {
 
     #game-panel {
       flex: 1;
-      min-height: 0;
-      min-width: 500px;
+      min-height: 200px;
+      min-width: 400px;
       margin: auto;
     }
 
@@ -111,6 +112,8 @@ if (!isset($_SESSION['user'])) {
         }
       }
     }
+
+    
   </style>
 </head>
 

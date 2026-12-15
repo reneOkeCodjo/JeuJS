@@ -16,6 +16,7 @@ const gameCurrentPlayer = els("game-current-player");
 resetButton.addEventListener("click", () => {
   game.reset();
   ruler.reset();
+  ruler.gameOver = false;
   const score = ruler.getScore();
   scoreBlack.textContent = score.black;
   scoreWhite.textContent = score.white;
