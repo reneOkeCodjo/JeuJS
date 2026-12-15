@@ -14,16 +14,22 @@ if (isset($_GET['action']) && $_GET['action'] == 'register') {
 $message = "";
 
 if (!empty($_POST)) {
+    // Check if the action is set
     if (isset($_POST['action'])) {
+        // Initialize the response
         $response = null;
+        // Switch the action
         switch ($_POST['action']) {
+            // Login action
             case 'login':
                 $response = loginUser($_POST['username'], $_POST['password']);
                 break;
+            // Register action
             case 'register':
                 $response = registerUser($_POST['username'], $_POST['password']);
                 break;
             default:
+                // Initialize the response
                 $response = [
                     'success' => false,
                     'data' => null,
@@ -31,11 +37,14 @@ if (!empty($_POST)) {
                 ];
                 break;
         }
+        // Check if the response is successful
         if ($response['success']) {
+            // Start the session
             session_start();
             $_SESSION['user'] = $response['data'];
             header('Location: /');
         } else {
+            // Set the message
             $message = $response['message'];
         }
     }

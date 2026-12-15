@@ -10,7 +10,7 @@ const form = els("form");
  */
 const validateUsername = (username) => {
   return checker(usernamePattern, username, (key) => {
-    displayError("username", usernamePattern[key].message);
+    // displayError("username", usernamePattern[key].message);
   });
 };
 
@@ -21,7 +21,7 @@ const validateUsername = (username) => {
  */
 const validatePassword = (password) => {
   return checker(passwordPattern, password, (key) => {
-    displayError("password", passwordPattern[key].message);
+    // displayError("password", passwordPattern[key].message);
   });
 };
 

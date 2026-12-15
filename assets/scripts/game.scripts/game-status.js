@@ -1,9 +1,25 @@
+/**
+ * Game status
+ * @type {Object}
+ */
 export const gameStatus = {
+    /**
+     * The canvas element
+     * @type {HTMLCanvasElement}
+     */
     canvas : null,
+    /**
+     * The canvas configuration
+     * @type {Object}
+     */
     canvasConfig : {
         width : null,
         height : null,
     },
+    /**
+     * The grid configuration
+     * @type {Object}
+     */
     gridConfig : {
         numRows : 8,
         numCols : 8,
@@ -11,6 +27,10 @@ export const gameStatus = {
         offsetX : 0,
         offsetY : 0,
     },
+    /**
+     * The game configuration
+     * @type {Object}
+     */
     gameConfig : {
         fps : 10,
     }
@@ -55,6 +75,10 @@ export const updateGridConfig = (numRows, numCols, cellWidth, cellHeight) => {
     };
 }
 
+/**
+ * Update the game configuration
+ * @param {number} fps - The frames per second
+ */
 export const updateGameConfig = (fps) => {
     gameStatus.gameConfig.fps = fps;
 }

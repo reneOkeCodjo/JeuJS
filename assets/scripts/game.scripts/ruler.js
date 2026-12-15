@@ -1,5 +1,10 @@
 import { game, BOARD_STATE } from "./game.js";
 
+/**
+ * Ruler class
+ * @param {Game} game - The game instance
+ * @returns {Ruler} - The Ruler instance
+ */
 class Ruler {
   constructor(game) {
     this.board = game.board;
@@ -55,11 +60,19 @@ class Ruler {
     };
   }
 
+  /**
+   * Reset the ruler
+   * @returns {void}
+   */
   reset() {
     this.CURRENT_PLAYER = BOARD_STATE.BLACK;
     this.board = game.board;
   }
 
+  /**
+   * Switch the player
+   * @returns {void}
+   */
   switchPlayer() {
     this.CURRENT_PLAYER =
       this.CURRENT_PLAYER === BOARD_STATE.BLACK
@@ -67,14 +80,34 @@ class Ruler {
         : BOARD_STATE.BLACK;
   }
 
+  /**
+   * Add a position to the list
+   * @param {number} x - The x coordinate of the position
+   * @param {number} y - The y coordinate of the position
+   * @param {array} list - The list of positions
+   * @returns {void}
+   */
   addPos(x, y, list) {
     list.push([x, y]);
   }
 
+  /**
+   * Remove a position from the list
+   * @param {number} x - The x coordinate of the position
+   * @param {number} y - The y coordinate of the position
+   * @param {array} list - The list of positions
+   * @returns {array} - The list of positions
+   */
   removePos(x, y, list) {
     return list.filter((pos) => !(pos[0] === x && pos[1] === y));
   }
   
+  /**
+   * Update the board
+   * @param {number} x - The x coordinate of the position
+   * @param {number} y - The y coordinate of the position
+   * @returns {void}
+   */
   updateBoard(x, y) {
     this.board[x][y] = this.CURRENT_PLAYER;
     if (this.CURRENT_PLAYER === BOARD_STATE.BLACK) {
@@ -124,6 +157,10 @@ class Ruler {
   }
 }
 
+/**
+ * Ruler instance
+ * @type {Ruler}
+ */
 const ruler = new Ruler(game);
 
 export { ruler };

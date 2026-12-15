@@ -2,7 +2,11 @@
 require_once __DIR__ . '/../../database/ressources/connect-db.php';
 require_once __DIR__ . '/checker.php';
 
-
+/**
+ * Validate password
+ * @param string $password
+ * @return bool
+ */
 function validatePassword(string $password)
 {
     $passwordPattern = [
@@ -17,6 +21,11 @@ function validatePassword(string $password)
     });
 }
 
+/**
+ * Validate username
+ * @param string $username
+ * @return bool
+ */
 function validateUsername(string $username)
 {
     $usernamePattern = [
@@ -28,6 +37,12 @@ function validateUsername(string $username)
     });
 }
 
+/**
+ * Validate register credentials
+ * @param string $username
+ * @param string $password
+ * @return array
+ */
 function validateRegisterCredentials(string $username, string $password)
 {
     try {

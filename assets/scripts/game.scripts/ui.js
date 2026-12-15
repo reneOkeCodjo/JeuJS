@@ -64,6 +64,8 @@ numColsRange.addEventListener("input", () => {
   });
 });
  */
+
+
 logoutButton.addEventListener("click", () => {
   // request auth/logout.php
   fetch("/auth/logout.php", {
@@ -79,27 +81,42 @@ logoutButton.addEventListener("click", () => {
 
 const dialogSaveButton = els("game-over-save-button")
 
+/**
+ * Save the score
+ * @returns {void}
+ */
 function saveScore() {
+  // Get the score
   const score = ruler.getScore();
+  // Get the score values
   const { white, black } = score;
+  // Disable the save button
   dialogSaveButton.disabled = true;
   dialogSaveButton.textContent = "Saving...";
 
+  // Save the score
   fetch("/game/helpers/save-score.php", {
     method: "POST",
     body: JSON.stringify({ white, black }),
   }).then(response => response.json())
     .then(data => {
       if (data.success) {
+        // Set the save button text content to "Saved"
         setTimeout(() => {
           dialogSaveButton.textContent = "Saved";
         }, 500);
       } else {
+        // Enable the save button
         dialogSaveButton.disabled = false;
+        // Alert the user that the score failed to save
         alert(data.message || "Failed to save score");
       }
     }).catch(_ => {
+      // Enable the save button
       dialogSaveButton.disabled = false;
+      dialogSaveButton.textContent = "Try again";
     });
 }
+
+
 dialogSaveButton.addEventListener("click", saveScore);

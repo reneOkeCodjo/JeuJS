@@ -8,6 +8,7 @@ class Grid {
   }
   /**
    * Compute the cell size
+   * @returns {void}
    */
   computeCellSize() {
     // Get the canvas configuration
@@ -31,8 +32,10 @@ class Grid {
     gameStatus.gridConfig.offsetX = (width - numCols * CELL_SIZE) / 2;
     gameStatus.gridConfig.offsetY = (height - numRows * CELL_SIZE) / 2;
   }
+
   /**
    * Draw the grid
+   * @returns {void}
    */
   draw() {
     // Get the grid configuration

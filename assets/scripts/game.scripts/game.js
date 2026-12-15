@@ -18,6 +18,10 @@ class Game {
     this.init();
   }
 
+  /**
+   * Initialize the game
+   * @returns {void}
+   */
   init() {
     function computeMiddlePosition(num) {
       if (num % 2 === 0) return num / 2 - 1;
@@ -43,16 +47,28 @@ class Game {
     });
   }
 
+  /**
+   * Reset the game
+   * @returns {void}
+   */
   reset() {
     const { numRows, numCols } = gameStatus.gridConfig;
+    // Override the board
     this.board = Array.from({ length: numRows }, () =>
       Array.from({ length: numCols }, () => null),
     );
+    // Initialize the game again
     this.init();
   }
 
+  /**
+   * Draw the game
+   * @returns {void}
+   */
   draw() {
     this.grid.draw();
+
+    // Draw the black pieces
     this.BLACK_POS.forEach((pos) => {
       this.drawPiece(pos[0], pos[1], "black");
     });
@@ -61,6 +77,13 @@ class Game {
     });
   }
 
+  /**
+   * Draw a piece
+   * @param {number} row - The row of the piece
+   * @param {number} col - The column of the piece
+   * @param {string} color - The color of the piece
+   * @returns {void}
+   */
   drawPiece(row, col, color) {
     const ctx = gameStatus.context;
     const { offsetX, offsetY, cellWidth, cellHeight } = gameStatus.gridConfig;
